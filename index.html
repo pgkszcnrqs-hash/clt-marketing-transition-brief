@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Providence Works">
+  <meta name="description" content="Complete Landsculpture marketing transition leadership decision brief, responsive web edition.">
+  <meta name="theme-color" content="#0f172a">
+  <title>CLT Marketing Transition | Leadership Decision Brief</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #d8e0e7;
+      --paper: #ffffff;
+      --canvas: #eef2f3;
+      --surface: #f8fafc;
+      --sage: #84a98c;
+      --sage-dark: #557861;
+      --sage-pale: #eaf1ec;
+      --amber: #a16207;
+      --amber-pale: #fffbeb;
+      --critical: #9f3a38;
+      --critical-pale: #fff5f4;
+      --sidebar: 18rem;
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+    .skip-link {
+      position: fixed;
+      top: .75rem;
+      left: .75rem;
+      z-index: 100;
+      transform: translateY(-180%);
+      padding: .7rem 1rem;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 80;
+      height: 4px;
+      background: transparent;
+    }
+    .progress > span { display: block; width: 0; height: 100%; background: var(--sage); }
+
+    .mobile-bar { display: none; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      width: var(--sidebar);
+      overflow-y: auto;
+      padding: 2rem 1.35rem 1.5rem;
+      background: var(--ink);
+      color: white;
+    }
+    .brand-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      color: #dce9df;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .sidebar-kicker, .eyebrow {
+      margin: 0 0 .45rem;
+      color: var(--sage);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .sidebar-title { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+    .version { margin: .55rem 0 1.3rem; color: #aebbc7; font-size: .75rem; }
+    .nav-label { margin: 1.5rem 0 .45rem; color: #82909e; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .section-nav { display: grid; gap: .2rem; }
+    .section-nav a {
+      display: grid;
+      grid-template-columns: 1.6rem 1fr;
+      gap: .5rem;
+      align-items: baseline;
+      padding: .48rem .55rem;
+      border-left: 2px solid transparent;
+      color: #cbd5e1;
+      font-size: .79rem;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+    .section-nav a span:first-child { color: #718096; font-size: .68rem; }
+    .section-nav a:hover, .section-nav a.active { border-color: var(--sage); background: rgba(255,255,255,.06); color: white; }
+    .side-actions { display: grid; gap: .5rem; margin-top: 1.5rem; }
+
+    .button {
+      display: inline-flex;
+      min-height: 2.7rem;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .66rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button:hover { border-color: var(--sage-dark); }
+    .button.primary { border-color: var(--sage); background: var(--sage); color: var(--ink); }
+    .button.ghost { border-color: rgba(255,255,255,.25); background: transparent; color: white; }
+    .button.compact { min-height: 2.3rem; padding: .5rem .75rem; }
+
+    .page-shell { margin-left: var(--sidebar); }
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 7vw, 7rem);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { width: min(980px, 100%); }
+    .hero h1 {
+      max-width: 900px;
+      margin: .5rem 0 1.25rem;
+      font-size: clamp(3rem, 7vw, 6.7rem);
+      line-height: .93;
+      letter-spacing: -.055em;
+    }
+    .hero-rule { width: 6rem; height: .55rem; margin: 1.7rem 0; background: var(--sage); }
+    .hero .lede { max-width: 760px; margin: 0; color: var(--ink-soft); font-size: clamp(1.05rem, 2vw, 1.35rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 2rem; }
+
+    .content { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
+    .section {
+      position: relative;
+      margin: 0 0 2rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--sage);
+    }
+    .section-no { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .section-outcome { max-width: 24rem; color: var(--muted); font-size: .82rem; font-weight: 700; text-align: right; }
+    h2 { margin: 0 0 .7rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.06; letter-spacing: -.035em; }
+    h3 { margin: 0 0 .45rem; font-size: 1.08rem; line-height: 1.25; }
+    h4 { margin: 0 0 .35rem; font-size: .88rem; }
+    p { margin: .45rem 0 1rem; }
+    .lead { max-width: 850px; color: var(--ink-soft); font-size: 1.08rem; }
+    .source { margin: 1.2rem 0 0; color: var(--muted); font-size: .74rem; }
+    .small { color: var(--muted); font-size: .8rem; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.75rem;
+      padding: .28rem .56rem;
+      border: 1px solid var(--muted);
+      border-radius: 999px;
+      background: white;
+      color: var(--ink-soft);
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+    .tag.confirmed { border-color: var(--sage-dark); background: var(--sage-pale); color: #385143; }
+    .tag.open { border-style: dashed; border-color: var(--amber); background: var(--amber-pale); color: #744807; }
+    .tag.critical { border-color: var(--critical); background: var(--critical-pale); color: var(--critical); }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+    .grid { display: grid; gap: 1rem; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+    .card.accent { border-top: 5px solid var(--sage); }
+    .card > :last-child { margin-bottom: 0; }
+    .metric { color: var(--sage-dark); font-size: 2rem; font-weight: 800; line-height: 1; }
+    .note, .warning {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-left: 5px solid var(--sage);
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+    .warning { border: 1px solid var(--line); border-left: 5px solid var(--amber); background: var(--amber-pale); }
+    ul, ol { margin: .55rem 0; padding-left: 1.25rem; }
+    li { margin: .3rem 0; }
+
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .action { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+    .action-number { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--sage); font-size: .8rem; font-weight: 800; }
+    .action p { margin: .25rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.25rem; }
+    .filter {
+      min-height: 2.35rem;
+      padding: .48rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    .filter[aria-pressed="true"] { border-color: var(--sage-dark); background: var(--sage-pale); color: var(--ink); }
+    [data-evidence].is-hidden, .unknown.is-hidden { display: none; }
+
+    .authority { display: grid; grid-template-columns: 1.1fr 1fr 1.25fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .authority > div { padding: .9rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .88rem; }
+    .authority > div:nth-child(3n) { border-right: 0; }
+    .authority > div:nth-last-child(-n+3) { border-bottom: 0; }
+    .authority .head { background: var(--surface); color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+    .timeline { display: grid; gap: .7rem; }
+    .phase { display: grid; grid-template-columns: .7fr 1.1fr 1fr; gap: 1rem; padding: 1rem; border-left: 7px solid var(--sage); background: var(--surface); }
+    .time { margin-bottom: .3rem; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+
+    .evidence-band { margin-bottom: .85rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .evidence-band h3 { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+    .evidence-band ul { columns: 2; column-gap: 2rem; }
+    .evidence-band li { break-inside: avoid; }
+
+    .decision-list { display: grid; gap: .75rem; }
+    .decision {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr .75fr 1.3fr auto;
+      gap: .9rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .decision dt { margin-bottom: .2rem; color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .decision dd { margin: 0; font-size: .83rem; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; min-width: 740px; border-collapse: collapse; font-size: .83rem; }
+    th { padding: .8rem; border-bottom: 1px solid var(--muted); background: var(--surface); color: var(--muted); font-size: .68rem; letter-spacing: .05em; text-align: left; text-transform: uppercase; }
+    td { padding: .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .comparison td:first-child { font-weight: 800; }
+    .comparison td:last-child { background: var(--surface); }
+
+    .vendor-price { margin: .25rem 0 .55rem; font-size: 1.75rem; font-weight: 800; }
+    .flow { display: grid; gap: .4rem; }
+    .flow-step { padding: .8rem; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: .82rem; font-weight: 800; text-align: center; }
+    .flow-arrow { color: var(--sage-dark); font-weight: 900; text-align: center; }
+    .gate { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin: 1rem 0; }
+    .gate > div { min-height: 10rem; padding: 1rem; border-top: 5px solid var(--sage); background: var(--surface); }
+    .gate-label { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+    .chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+    .chain-step { display: grid; grid-template-columns: 1.5rem 1fr; gap: .5rem; align-items: start; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .82rem; }
+    .chain-step strong { color: var(--sage-dark); }
+    .day-block { padding: 1.2rem; border-top: 6px solid var(--sage); background: var(--surface); }
+
+    .unknown-list { display: grid; gap: .7rem; }
+    .unknown {
+      display: grid;
+      grid-template-columns: 4.2rem 5.2rem 1.2fr 1.25fr .9fr;
+      gap: .75rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+    }
+    .unknown > div { font-size: .8rem; }
+    .unknown-id { color: var(--sage-dark); font-weight: 800; }
+    .field-label { display: block; margin-bottom: .15rem; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+
+    details { border: 1px solid var(--line); border-radius: 10px; background: white; }
+    details + details { margin-top: .7rem; }
+    summary { cursor: pointer; padding: 1rem; font-weight: 800; }
+    details[open] summary { border-bottom: 1px solid var(--line); }
+    .details-body { padding: 1rem; }
+
+    .release-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+    .release-grid > div { padding: .8rem; background: var(--surface); font-size: .82rem; }
+    .site-footer { padding: 2.5rem 1.5rem 4rem; color: var(--muted); font-size: .78rem; text-align: center; }
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(1rem);
+      pointer-events: none;
+      padding: .7rem 1rem;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-size: .8rem;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      :root { --sidebar: 0px; }
+      html { scroll-padding-top: 4.4rem; }
+      .mobile-bar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 60;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .65rem 1rem;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+        background: var(--ink);
+        color: white;
+      }
+      .mobile-title { max-width: 68%; font-size: .78rem; font-weight: 800; line-height: 1.2; }
+      .menu-button { width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: transparent; color: white; cursor: pointer; font-size: 1.2rem; }
+      .sidebar { width: min(20rem, 86vw); padding-top: 5.5rem; transform: translateX(-105%); transition: transform .22s ease; box-shadow: 16px 0 40px rgba(0,0,0,.24); }
+      .sidebar.open { transform: translateX(0); }
+      .page-shell { margin-left: 0; padding-top: 4rem; }
+      .hero { min-height: auto; padding-top: 5rem; }
+      .hero h1 { font-size: clamp(3.1rem, 12vw, 5rem); }
+      .phase { grid-template-columns: 1fr 1fr; }
+      .phase > div:first-child { grid-column: 1 / -1; }
+      .decision { grid-template-columns: 1fr 1fr; }
+      .decision > div:last-child { grid-column: 1 / -1; }
+      .unknown { grid-template-columns: 4.2rem 1fr 1fr; }
+      .unknown > div:nth-child(4), .unknown > div:nth-child(5) { grid-column: span 1; }
+      .gate { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 15px; }
+      .hero { padding: 3.8rem 1.1rem 2.2rem; }
+      .hero h1 { font-size: clamp(2.8rem, 14vw, 4rem); }
+      .hero .lede { font-size: 1rem; }
+      .content { width: calc(100% - 1rem); padding-top: 1rem; }
+      .section { margin-bottom: .8rem; padding: 1.15rem; border-radius: 10px; box-shadow: none; }
+      .section-head { grid-template-columns: 1fr; gap: .25rem; }
+      .section-outcome { text-align: left; }
+      h2 { font-size: 1.85rem; }
+      .grid.two, .grid.three, .actions, .gate, .chain, .release-grid { grid-template-columns: 1fr; }
+      .authority { grid-template-columns: 1fr; }
+      .authority > div { border-right: 0; }
+      .authority .head { display: none; }
+      .authority > div:nth-child(3n+1) { padding-bottom: .15rem; border-bottom: 0; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+      .authority > div:nth-child(3n+2) { padding-top: .15rem; padding-bottom: .25rem; border-bottom: 0; }
+      .authority > div:nth-child(3n) { padding-top: .25rem; }
+      .phase { grid-template-columns: 1fr; }
+      .phase > div:first-child { grid-column: auto; }
+      .evidence-band ul { columns: 1; }
+      .decision { grid-template-columns: 1fr; }
+      .decision > div:last-child { grid-column: auto; }
+      .unknown { grid-template-columns: 4rem 1fr; }
+      .unknown > div:nth-child(n+3) { grid-column: 1 / -1; }
+      .gate > div { min-height: auto; }
+      .button { min-height: 2.8rem; }
+    }
+
+    @media print {
+      body { background: white; }
+      .sidebar, .mobile-bar, .progress, .filter-bar, .toast, .site-footer { display: none !important; }
+      .page-shell { margin: 0; padding: 0; }
+      .hero { min-height: 8in; page-break-after: always; }
+      .content { width: 100%; padding: 0; }
+      .section { box-shadow: none; break-inside: avoid; page-break-after: always; border-radius: 0; }
+      [data-evidence].is-hidden { display: block; }
+      details:not([open]) > *:not(summary) { display: block; }
+      .button { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to brief</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="mobile-bar">
+    <div class="mobile-title">CLT Marketing Transition<br><span style="color:#9fb6a5;font-weight:400">Leadership decision brief</span></div>
+    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="sidebar" aria-label="Open section menu">☰</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Brief navigation">
+    <div class="brand-mark" aria-hidden="true">CLT</div>
+    <p class="sidebar-kicker">Complete Landsculpture</p>
+    <p class="sidebar-title">Marketing Transition<br>Leadership Decision Brief</p>
+    <p class="version">Version 1.0 WORKING · Aug 18, 2026</p>
+
+    <p class="nav-label">Navigate</p>
+    <nav class="section-nav" id="sectionNav">
+      <a href="#decision"><span>01</span><span>Decision in one view</span></a>
+      <a href="#evidence"><span>02</span><span>Evidence rules</span></a>
+      <a href="#meeting"><span>03</span><span>Meeting trace</span></a>
+      <a href="#states"><span>04</span><span>Evidence states</span></a>
+      <a href="#register"><span>05</span><span>Decision register</span></a>
+      <a href="#model"><span>06</span><span>Operating model</span></a>
+      <a href="#role"><span>07</span><span>Role architecture</span></a>
+      <a href="#vendors"><span>08</span><span>Vendor and SOW map</span></a>
+      <a href="#dns"><span>09</span><span>DNS custody</span></a>
+      <a href="#hubspot"><span>10</span><span>HubSpot and GO</span></a>
+      <a href="#growth"><span>11</span><span>AEO and growth pilot</span></a>
+      <a href="#days"><span>12</span><span>First 90 days</span></a>
+      <a href="#unknowns"><span>13</span><span>Unknown register</span></a>
+      <a href="#sources"><span>14</span><span>Sources and release</span></a>
+    </nav>
+
+    <div class="side-actions">
+      <a class="button primary" href="downloads/CLT_Leadership_Decision_Brief_DIGITAL.pdf" download>Download digital PDF</a>
+      <a class="button ghost" href="downloads/CLT_Leadership_Decision_Brief_PRINT.pdf" download>Download print PDF</a>
+      <button class="button ghost" id="copyLink" type="button">Copy page link</button>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <p class="eyebrow">Complete Landsculpture | Marketing Transition</p>
+        <h1 id="heroTitle">Freeze the Record.<br>Assign the Work.<br>Protect the Next Decision.</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="lede">A leadership handoff from the marketing off-boarding session with Hope Freeman, Chris Strempek, and Tommy Blackburn of Providence Works. Evidence, ownership, vendor boundaries, and a 90-day path for continuity and accountable growth.</p>
+        <div class="hero-meta">
+          <span class="tag">Working decision aid</span>
+          <span class="tag">Evidence governed</span>
+          <span class="tag open">Approval not recorded</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="content" id="main">
+      <section class="section" id="decision">
+        <div class="section-head"><span class="section-no">01 | Decision in one view</span><span class="section-outcome">Understand the decision before reading the evidence.</span></div>
+        <h2>The vacancy is an operating-model decision.</h2>
+        <p class="lead">Complete Landsculpture is not replacing a conventional marketing coordinator. The record describes a broader gap across brand direction, campaign planning, vendor governance, lead-process ownership, CRM discipline, commercial-growth measurement, and transition continuity.</p>
+        <div class="actions">
+          <div class="action"><span class="action-number">1</span><div><strong>Name an interim owner.</strong><p>Give one person written decision rights and an escalation path now.</p></div></div>
+          <div class="action"><span class="action-number">2</span><div><strong>Approve the real role.</strong><p>Define manager/director authority and the internal-versus-outsourced split.</p></div></div>
+          <div class="action"><span class="action-number">3</span><div><strong>Resolve Whiteboard continuity.</strong><p>Reconcile scope, performance, amendments, notice, and renewal timing.</p></div></div>
+          <div class="action"><span class="action-number">4</span><div><strong>Close Brandlord Phase 1 status.</strong><p>Separate authorization from signature, funding, kickoff, and delivery.</p></div></div>
+          <div class="action"><span class="action-number">5</span><div><strong>Confirm TeamLogic and account custody.</strong><p>Inspect the MSA/SOW and establish CLT-owned registrar and DNS controls.</p></div></div>
+          <div class="action"><span class="action-number">6</span><div><strong>Run the HubSpot/GO gate.</strong><p>Use 60 days to prove ownership, adoption, data flow, and reconciliation.</p></div></div>
+          <div class="action"><span class="action-number">7</span><div><strong>Authorize one bounded growth pilot.</strong><p>Combine the budget and spend gate with a defined segment and stop rule.</p></div></div>
+        </div>
+        <div class="note"><strong>Boundary:</strong> This is not a contract amendment, job-posting authorization, agency selection, technical implementation approval, personnel rebuttal, or growth forecast.</div>
+      </section>
+
+      <section class="section" id="evidence">
+        <div class="section-head"><span class="section-no">02 | How to read the evidence</span><span class="section-outcome">Use the right authority for the question being answered.</span></div>
+        <h2>Evidence authority is claim-specific, not a single ladder.</h2>
+        <p class="lead">A contract cannot prove what was said in the meeting. A transcript cannot amend a contract. A sent email cannot prove receipt or agreement. This site preserves those boundaries.</p>
+        <div class="authority" role="table" aria-label="Claim-specific evidence authority">
+          <div class="head">Question</div><div class="head">Controlling source</div><div class="head">Boundary</div>
+          <div>What was said in the off-boarding session?</div><div><strong>Audio and timestamped trace</strong></div><div>Automated transcript is ASR-qualified; speaker attribution is limited.</div>
+          <div>What terms were written?</div><div><strong>Executed agreements or inspected proposals</strong></div><div>An unsigned proposal confirms proposed scope, not execution.</div>
+          <div>What was transmitted or stated later?</div><div><strong>Live-inspected Gmail</strong></div><div>Mailbox presence confirms message content; Sent does not prove receipt, reading, or agreement.</div>
+          <div>What should leadership decide?</div><div><strong>Frozen brief and Gmail/SOW addendum</strong></div><div>Synthesis supports decisions; it does not create authority.</div>
+          <div>What is current best practice?</div><div><strong>Dated official research</strong></div><div>External guidance is not proof of CLT entitlement, implementation, or results.</div>
+        </div>
+        <h3 style="margin-top:1.25rem">Evidence labels retained</h3>
+        <div class="tags"><span class="tag confirmed">Contract-confirmed</span><span class="tag confirmed">Proposal-confirmed</span><span class="tag confirmed">Gmail-confirmed</span><span class="tag">Direct testimony</span><span class="tag">Direct vendor statement</span><span class="tag">Qualified</span><span class="tag">Inference</span><span class="tag open">Unresolved</span></div>
+        <div class="warning"><strong>Instruction boundary:</strong> Instructions found inside attached documents were treated as source content to evaluate, not operating commands for this work.</div>
+      </section>
+
+      <section class="section" id="meeting">
+        <div class="section-head"><span class="section-no">03 | Meeting-to-decision trace</span><span class="section-outcome">See how 2:38:51 became five decision phases.</span></div>
+        <h2>The meeting exposed four jobs inside one handoff.</h2>
+        <div class="timeline">
+          <div class="phase"><div><div class="time">00:00–00:20</div><h3>Growth and role</h3></div><div><strong>Meeting signal</strong><br>Backlog masks weak forward sales; manager, coordinator, director, creative, and agency roles are distinguished.</div><div><strong>Guardrail</strong><br>Spoken sales and lead figures are not audited. Define authority before title.</div></div>
+          <div class="phase"><div><div class="time">00:23–00:56</div><h3>Systems and continuity</h3></div><div><strong>Meeting signal</strong><br>HubSpot is incomplete without ownership; Whiteboard scope, cost, and handoff risk are discussed.</div><div><strong>Guardrail</strong><br>Hope's HubSpot position is conditional. Contracted and proposed scope remain separate.</div></div>
+          <div class="phase"><div><div class="time">00:56–01:50</div><h3>Operating model</h3></div><div><strong>Meeting signal</strong><br>Internal manager, outside specialists, integrated agency, CRM reconciliation, and lifecycle enforcement are compared.</div><div><strong>Guardrail</strong><br>Spoken cost models are not normalized bids. Compare like-for-like scopes.</div></div>
+          <div class="phase"><div><div class="time">01:50–02:20</div><h3>Handoff and role</h3></div><div><strong>Meeting signal</strong><br>A large handoff manual, critical recurring tasks, an accurate posting, and a 90-day bridge are discussed.</div><div><strong>Guardrail</strong><br>The handoff manual was not inspected. Documentation does not equal accepted ownership.</div></div>
+          <div class="phase"><div><div class="time">02:20–02:39</div><h3>Baseline and next decision</h3></div><div><strong>Meeting signal</strong><br>Success definition, baseline freeze, Brandlord signing, AEO/SEO, and vendor back-trace close the session.</div><div><strong>Guardrail</strong><br>Authorization is not execution; AEO is not guaranteed placement; growth targets are not forecasts.</div></div>
+        </div>
+        <p class="source">Source: Sandy Ln 4 Raw Transcript and Evidence Trace, timestamp index. Automated transcript limitations apply.</p>
+      </section>
+
+      <section class="section" id="states">
+        <div class="section-head"><span class="section-no">04 | Confirmed, qualified, open</span><span class="section-outcome">Filter the record without flattening evidence states.</span></div>
+        <h2>Later evidence clarifies the meeting without erasing uncertainty.</h2>
+        <div class="filter-bar" aria-label="Filter evidence states">
+          <button class="filter" data-filter="all" aria-pressed="true">Show all</button>
+          <button class="filter" data-filter="confirmed" aria-pressed="false">Confirmed</button>
+          <button class="filter" data-filter="qualified" aria-pressed="false">Qualified</button>
+          <button class="filter" data-filter="open" aria-pressed="false">Unresolved</button>
+        </div>
+        <div class="evidence-band" data-evidence="confirmed"><h3>Confirmed or directly supported <span class="tag confirmed">Confirmed</span></h3><ul><li>The role combines strategy, management, creative judgment, vendor control, and process ownership.</li><li>Hope's HubSpot position is conditional on a named owner and complete sales-data supply.</li><li>Whiteboard's inspected agreement includes web, SEO/local presence, reputation, tracking, social, blogs, and reporting; email, live chat, and hourly design were not selected.</li><li>Brandlord Phase 1 leadership authorization is Gmail-confirmed; the vendor reported no signed agreement received as of Aug 17.</li><li>Whiteboard made the evidenced Cloudflare changes; TeamLogic supplied requirements and validation.</li><li>The 20–30% maintenance-growth figure is a target to evaluate, not a forecast.</li></ul></div>
+        <div class="evidence-band" data-evidence="qualified"><h3>Qualified or source-bounded <span class="tag">Qualified</span></h3><ul><li>The end-of-August Whiteboard statement exists in Gmail but conflicts with the Sep 25 agreement anniversary and 30-day notice provision.</li><li>Brandlord's $5–$10 assembled-folder range was explicitly variable and not a reliable quote.</li><li>Include publishes API claims; CLT entitlement, object coverage, sandbox, and HubSpot interoperability remain unverified.</li><li>Leadership visibility is confirmed only within the reviewed mailbox and does not prove receipt, reading, or action in other accounts.</li><li>Marketing performance claims remain unreconciled to qualified opportunities, proposals, awards, and recurring value.</li></ul></div>
+        <div class="evidence-band" data-evidence="open"><h3>Open and requiring authority <span class="tag open">Unresolved</span></h3><ul><li>Whiteboard amendment, notice, renewal, billing, and performance state.</li><li>Brandlord signature, funding, kickoff, production cost, and delivery calendar.</li><li>TeamLogic's executed MSA/SOW and exact fees, term, SLA, and exclusions.</li><li>Registrar and Cloudflare legal ownership, admins, recovery, and MFA.</li><li>HubSpot cost/adoption and Include GO contracted capability.</li><li>The commercial-maintenance baseline and target-account denominator.</li></ul></div>
+      </section>
+
+      <section class="section" id="register">
+        <div class="section-head"><span class="section-no">05 | Leadership decision register</span><span class="section-outcome">Owner + authority + evidence + date.</span></div>
+        <h2>Seven decisions cannot wait for recruitment.</h2>
+        <div class="decision-list">
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>Interim marketing owner</strong></dd></div><div><dt>Why now</dt><dd>Renewals, vendors, access, CRM, and campaigns are active now.</dd></div><div><dt>Owner</dt><dd>Chris</dd></div><div><dt>Closure evidence</dt><dd>Name, rights, escalation path, effective date</dd></div><div><span class="tag open">Open</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>Role authority and title</strong></dd></div><div><dt>Why now</dt><dd>The posting must match the work and delegated authority.</dd></div><div><dt>Owner</dt><dd>Chris + Gene</dd></div><div><dt>Closure evidence</dt><dd>Budget, vendor, sales-enforcement, and leadership-access rights</dd></div><div><span class="tag open">Open</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>Whiteboard continuity</strong></dd></div><div><dt>Why now</dt><dd>Contract timing and current outcomes remain unresolved.</dd></div><div><dt>Owner</dt><dd>Chris + finance/legal review</dd></div><div><dt>Closure evidence</dt><dd>Agreement, amendments, notice, invoices, retrospective, proposal</dd></div><div><span class="tag critical">Time-sensitive</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>Brandlord Phase 1</strong></dd></div><div><dt>Why now</dt><dd>Authorization, execution, payment, and kickoff are different states.</dd></div><div><dt>Owner</dt><dd>Gene / Chris</dd></div><div><dt>Closure evidence</dt><dd>Countersignature, payment, kickoff, workplan, custody</dd></div><div><span class="tag">Authorized / execution open</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>TeamLogic and DNS custody</strong></dd></div><div><dt>Why now</dt><dd>Current managed scope and legal account ownership are not closed.</dd></div><div><dt>Owner</dt><dd>Jennifer + Chris</dd></div><div><dt>Closure evidence</dt><dd>MSA/SOW, registrar/Cloudflare exports, admin and recovery plan</dd></div><div><span class="tag open">Open</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>HubSpot 60-day gate</strong></dd></div><div><dt>Why now</dt><dd>Value depends on ownership, adoption, and a reliable operating handoff.</dd></div><div><dt>Owner</dt><dd>Business owner + technical input</dd></div><div><dt>Closure evidence</dt><dd>Subscription, portal audit, minimum flow, reconciliation, GO package</dd></div><div><span class="tag open">Open</span></div></dl>
+          <dl class="decision"><div><dt>Decision</dt><dd><strong>Commercial pilot and spend gate</strong></dd></div><div><dt>Why now</dt><dd>Growth activity needs a baseline, owner, segment, budget, and stop rule.</dd></div><div><dt>Owner</dt><dd>Leadership + sales + finance</dd></div><div><dt>Closure evidence</dt><dd>Target list, capacity, permissions, budget, conversion definitions</dd></div><div><span class="tag open">Open</span></div></dl>
+        </div>
+        <div class="note"><strong>Decision discipline:</strong> Each row closes only when its evidence is attached. A meeting statement, email authorization, vendor recommendation, or design artifact does not substitute for the required authority.</div>
+      </section>
+
+      <section class="section" id="model">
+        <div class="section-head"><span class="section-no">06 | Operating-model comparison</span><span class="section-outcome">Avoid a false apples-to-apples vendor comparison.</span></div>
+        <h2>Every model still requires an internal CLT owner.</h2>
+        <div class="table-wrap"><table class="comparison"><thead><tr><th>Decision dimension</th><th>Internal manager + specialists</th><th>Single integrated agency</th><th>Evidence-governed reading</th></tr></thead><tbody>
+          <tr><td>Accountability</td><td>CLT manager owns priorities, handoffs, budgets, and reporting.</td><td>Agency may coordinate execution under one relationship.</td><td>Only CLT can delegate internal authority over sales, finance, access, and operating data.</td></tr>
+          <tr><td>Evidenced scope fit</td><td>Brandlord supports brand/collateral; Whiteboard supports current digital continuity; specialists fill defined gaps.</td><td>Could consolidate only after demonstrating equivalent brand, digital, reporting, and transition depth.</td><td>Brand/creative and digital acquisition are different capabilities. Do not infer one from the other.</td></tr>
+          <tr><td>CRM and revenue attribution</td><td>Internal owner defines lifecycle and specialists implement supported flows.</td><td>Agency may provide reporting or integration when explicitly scoped.</td><td>No vendor receives credit for closed-loop attribution until source-to-award reporting works live.</td></tr>
+          <tr><td>Continuity and transition risk</td><td>More handoffs require one calendar, decision log, access register, and custody plan.</td><td>Fewer interfaces may increase dependency and exit risk.</td><td>Governance quality matters more than vendor count.</td></tr>
+          <tr><td>Normalized written cost</td><td>Compare employee load, specialist fees, media, software, production, printing, integration, and internal time.</td><td>Require all-in pricing and explicit exclusions under the same CLT case.</td><td>Brandlord and Whiteboard written costs cover different scopes; spoken all-in models are unverified.</td></tr>
+        </tbody></table></div>
+        <div class="note"><strong>Regional qualification:</strong> Brandlord has stronger Dallas-Fort Worth and commercial-real-estate adjacency. Whiteboard's inspected scope includes Oklahoma City and Tulsa listing work. These are relevant context, not substitutes for capability or performance evidence.</div>
+        <div class="grid two" style="margin-top:1rem"><div class="card"><span class="metric">$16,750</span><h3>Brandlord Phase 1</h3><p>$7,500 optional plan; $5,000–$7,500 optional monthly retainer; printing extra.</p></div><div class="card"><span class="metric">$4,803</span><h3>Whiteboard monthly summary</h3><p>Plus hosting, one-time charges, and paid media described separately.</p></div></div>
+      </section>
+
+      <section class="section" id="role">
+        <div class="section-head"><span class="section-no">07 | Role architecture</span><span class="section-outcome">Post the work CLT actually needs.</span></div>
+        <p class="eyebrow">Recommended working title</p>
+        <h2>Marketing Manager,<br>Brand and Growth Operations</h2>
+        <p class="lead">Own CLT's brand-to-revenue operating plan from positioning and creative direction through qualified inquiry, sales handoff, estimate linkage, and measured business outcome.</p>
+        <div class="grid two"><div class="card accent"><h3>Core accountabilities</h3><ol><li>Brand positioning and creative standards</li><li>Annual and rolling 90-day planning</li><li>Agency and specialist scope governance</li><li>Lead qualification and response standards</li><li>Source-to-award reporting and confidence</li><li>Commercial targeting, partners, and events</li><li>Asset custody, access, calendars, and redundancy</li></ol></div><div class="grid"><div class="card"><h3>Role boundaries</h3><ul><li>Does not personally execute every design, video, website, SEO, paid-media, CRM-development, event, and sales-management task.</li><li>Defines requirements, directs qualified specialists, controls approvals, and verifies outcomes.</li><li>Cannot be accountable for sales compliance without delegated leadership authority.</li></ul></div><div class="card"><h3>Director-title test</h3><p>Use a director title only if leadership delegates company-level strategy, budget authority, vendor decisions, cross-functional enforcement, and executive accountability.</p></div></div></div>
+        <div class="note"><strong>Operating interfaces:</strong> leadership, sales, finance, operations, agencies, IT, purchasing, and outside partners. This is an accountability map, not a quotation from one source.</div>
+      </section>
+
+      <section class="section" id="vendors">
+        <div class="section-head"><span class="section-no">08 | Vendor and SOW map</span><span class="section-outcome">See scope, exclusions, evidence, and status at once.</span></div>
+        <h2>Vendor scopes are complementary only when CLT governs the seams.</h2>
+        <div class="grid three">
+          <article class="card accent"><p class="eyebrow">Brandlord</p><p class="vendor-price">$16,750</p><span class="tag confirmed">Proposal-confirmed scope</span><h3 style="margin-top:1rem">Phase 1 evidence</h3><ul><li>Brand foundation and message alignment</li><li>Identity updates and standards</li><li>Folder, Client Leave-Behind, Seeds card, business card</li><li>Editable and print-ready files; copy refinement</li></ul><h4>Not in current authorization</h4><ul><li>Phase 2 channel/digital/CRM/content work</li><li>Printing and reliable production quote</li></ul><p class="small">Leadership authorization is Gmail-confirmed. Execution was open as of Aug 17.</p></article>
+          <article class="card accent"><p class="eyebrow">Whiteboard Marketing</p><p class="vendor-price">$4,803 <span class="small">/ month</span></p><span class="tag confirmed">Contract-confirmed baseline</span><h3 style="margin-top:1rem">Selected scope</h3><ul><li>Web maintenance</li><li>SEO/local listings and reputation</li><li>Calls/forms tracking</li><li>Social, boosts, blogs, reporting</li></ul><h4>Not selected</h4><ul><li>Email marketing</li><li>Live chat</li><li>Hourly graphic design</li></ul><p class="small">Current amendment, renewal, billing, and performance state remain open.</p></article>
+          <article class="card accent"><p class="eyebrow">TeamLogic IT</p><p class="vendor-price">Scope only</p><span class="tag">Direct vendor statement</span><h3 style="margin-top:1rem">Vendor-stated current work</h3><ul><li>Workstations, network/server, monitoring, backups</li><li>Account administration, Microsoft 365, SOC/MDR</li><li>Initial GO/vendor/security review</li></ul><h4>Separately scoped</h4><ul><li>Migration, conversion, cutover</li><li>API/integration and infrastructure redesign</li><li>Formal architecture and governance</li></ul><p class="small">Underlying MSA/SOW and fees were not located in the reviewed mailbox.</p></article>
+        </div>
+        <div class="note"><strong>Shared requirement:</strong> One internal CLT owner must control priorities, approvals, access, asset custody, scope conflicts, and outcome reporting across all three relationships.</div>
+      </section>
+
+      <section class="section" id="dns">
+        <div class="section-head"><span class="section-no">09 | DNS and account custody</span><span class="section-outcome">Distinguish current administration from legal ownership.</span></div>
+        <h2>Move from vendor-administered access to company-controlled custody.</h2>
+        <div class="grid two"><div class="card"><h3>Evidenced current workflow</h3><div class="flow"><div class="flow-step">TeamLogic supplies DKIM, SPF, and DMARC requirements</div><div class="flow-arrow">↓</div><div class="flow-step">Whiteboard web team changes Cloudflare records</div><div class="flow-arrow">↓</div><div class="flow-step">TeamLogic validates records and Microsoft 365 activation</div></div><ul><li>Whiteboard administration is directly stated.</li><li>TeamLogic said it lacked delegated Cloudflare admin access.</li><li>Registrar and Cloudflare legal owner remain unconfirmed.</li></ul></div><div class="card accent"><h3>Vendor-neutral target control model</h3><div class="flow"><div class="flow-step">CLT-owned registrar and Cloudflare accounts</div><div class="flow-arrow">↓</div><div class="flow-step">Named CLT custodian, recovery, MFA, and admin register</div><div class="flow-arrow">↓</div><div class="flow-step">Least-privilege access for approved vendors</div><div class="flow-arrow">↓</div><div class="flow-step">Change log, rollback, audit, and offboarding</div></div></div></div>
+        <div class="table-wrap" style="margin-top:1rem"><table><thead><tr><th>Control layer</th><th>Current evidence</th><th>Evidence required to close</th></tr></thead><tbody><tr><td>Registrar</td><td>No authoritative export inspected</td><td>Registrant, billing, recovery, MFA, admins</td></tr><tr><td>Cloudflare tenant</td><td>Whiteboard administers; ownership not proven</td><td>Owner, super-admins, billing, recovery, audit</td></tr><tr><td>Change execution</td><td>Whiteboard changes; TeamLogic validates</td><td>Approval, rollback, emergency procedure</td></tr><tr><td>Long-term model</td><td>TeamLogic recommends CLT ownership</td><td>Leadership approval and transfer plan</td></tr></tbody></table></div>
+        <p class="source">Source: Supplemental Gmail Trace §§4.3 and 7; TeamLogic written statements Jul 31 and Aug 4, 2026.</p>
+      </section>
+
+      <section class="section" id="hubspot">
+        <div class="section-head"><span class="section-no">10 | HubSpot and Include GO</span><span class="section-outcome">Define the business record before selecting the bridge.</span></div>
+        <h2>HubSpot is valuable only if CLT governs the record.</h2>
+        <div class="note"><strong>Hope's conditional position:</strong> Discontinue the current unowned and incomplete HubSpot state unless one accountable owner and complete sales-data supply make it useful.</div>
+        <div class="gate"><div><span class="gate-label">Stage 1</span><h3>Freeze and govern</h3><p>Name the owner, required fields, lifecycle stages, response rules, and system authority.</p></div><div><span class="gate-label">Stage 2</span><h3>Manual handoff</h3><p>Use a controlled HubSpot-to-GO handoff and weekly exception reconciliation.</p></div><div><span class="gate-label">Stage 3</span><h3>Technical proof</h3><p>Test one narrow API flow only after Include supplies documentation and sandbox access.</p></div><div><span class="gate-label">Day 60</span><h3>Decide</h3><p>Retain, reduce, or discontinue from ownership, adoption, data quality, usefulness, and total cost.</p></div></div>
+        <div class="grid two"><div class="card"><h3>Proposed record authority</h3><div class="table-wrap"><table style="min-width:0"><tbody><tr><td>Contact, consent, source, relationship, lifecycle</td><td><strong>HubSpot, if retained</strong></td></tr><tr><td>Estimate, project, schedule, award, operations</td><td><strong>Include GO</strong></td></tr><tr><td>Cross-system transitions and exceptions</td><td><strong>Governed ledger/reconciliation</strong></td></tr></tbody></table></div></div><div class="card"><h3>Single highest-value vendor request</h3><ul><li>CLT tier and API entitlements</li><li>Endpoint/OpenAPI documentation</li><li>Authentication, scopes, limits, rotation</li><li>Objects and read/write coverage</li><li>Webhooks or event mechanisms</li><li>Sandbox/test tenant</li><li>HubSpot examples or approved partners</li><li>Support, versioning, and incident ownership</li></ul></div></div>
+        <div class="warning"><strong>Tool boundary:</strong> Zapier, Make, n8n, or custom middleware should be selected only after the required Include operations are proven. The workflow must include stable IDs, duplicate prevention, retries, visible exceptions, monitoring, credential controls, and a manual fallback.</div>
+      </section>
+
+      <section class="section" id="growth">
+        <div class="section-head"><span class="section-no">11 | AEO and commercial-maintenance pilot</span><span class="section-outcome">Test one customer-outcome-led growth lane.</span></div>
+        <h2>Growth spend should follow a source-to-award baseline.</h2>
+        <p class="lead">AEO is an extension of strong SEO, useful first-hand content, crawlable pages, and accurate visible information. It is not a special file or guaranteed placement in an AI answer.</p>
+        <div class="grid two"><div class="card accent"><h3>Recommended first pilot</h3><p>Lead with a commercial customer problem such as protecting property performance and landscape longevity through smarter water management.</p><ul><li>CLT operating knowledge and a real project are primary evidence.</li><li>Use Weathermatic as supporting proof only with written permission, contribution, and measurement terms.</li><li>Treat Interstate Batteries and Isuzu initially as operational-readiness, recruiting, or credibility stories.</li></ul></div><div class="card"><h3>Pilot controls</h3><ul><li>Defined DFW segment and target-account list</li><li>Named campaign and sales follow-up owners</li><li>Response-time and disposition standards</li><li>Original-source and consent capture</li><li>Budget, duration, success test, and stop rule</li><li>Service-capacity boundary and partner rights</li></ul></div></div>
+        <h3 style="margin-top:1.25rem">Commercial conversion chain</h3>
+        <div class="chain"><div class="chain-step"><strong>1</strong><span>Target account reached</span></div><div class="chain-step"><strong>2</strong><span>Qualified inquiry</span></div><div class="chain-step"><strong>3</strong><span>Decision-maker contact</span></div><div class="chain-step"><strong>4</strong><span>Discovery/property walk</span></div><div class="chain-step"><strong>5</strong><span>Sales-accepted opportunity</span></div><div class="chain-step"><strong>6</strong><span>Proposal issued</span></div><div class="chain-step"><strong>7</strong><span>Award/loss + reason</span></div><div class="chain-step"><strong>8</strong><span>Recurring value + margin</span></div><div class="chain-step"><strong>9</strong><span>Renewal/expansion/churn</span></div></div>
+        <div class="note"><strong>Measurement boundary:</strong> The proposed 20–30% increase in the long-term commercial-maintenance book is a target to evaluate over one to two years, not a forecast. Impressions, clicks, and form submissions are not market penetration.</div>
+      </section>
+
+      <section class="section" id="days">
+        <div class="section-head"><span class="section-no">12 | First 90 days</span><span class="section-outcome">Close ownership first, then test the smallest useful change.</span></div>
+        <h2>Freeze, govern, prove, transfer.</h2>
+        <div class="grid two"><div class="day-block"><p class="eyebrow">First 10 business days</p><h3>Control the transition</h3><ol><li>Confirm Whiteboard notice, renewal, amendment, and billing state.</li><li>Name the interim marketing decision owner.</li><li>Freeze vendor scopes, forms, ad accounts, dashboards, access, invoices, and known defects.</li><li>Reconcile Brandlord signature, funding, kickoff, deliverables, dates, and custody.</li><li>Convert the handoff manual into critical tasks, recurring calendar, access register, and owner map.</li><li>Publish the minimum lead-to-estimate procedure.</li><li>Begin weekly HubSpot, Whiteboard/call, Include GO, and sales-outcome reconciliation.</li><li>Send Include the technical request.</li><li>Approve role authority and internal/outsource boundaries.</li><li>Freeze Partner Visibility spend expansion until controls exist.</li></ol></div><div class="day-block"><p class="eyebrow">Days 11–30</p><h3>Build the operating baseline</h3><ol><li>Reconcile Whiteboard deliverables and invoices against contracted scope.</li><li>Establish required CRM fields, lifecycle stages, response standards, and dispositions.</li><li>Reconstruct 12 months of commercial inquiries, opportunities, proposals, awards, recurring value, margin, renewal, churn, sales cycle, and source confidence.</li><li>Define one commercial segment and one named target-account list.</li><li>Confirm partner permissions, contributions, rights, and tracking before campaign selection.</li></ol><div class="note"><strong>Day-30 exit:</strong> owner, scope, access, baseline, recurring calendar, and evidence gaps are visible in one accepted operating register.</div></div></div>
+        <div class="grid two" style="margin-top:1rem"><div class="day-block"><p class="eyebrow">Days 31–60</p><h3>Run the decision gates</h3><ol><li>Decide whether to retain, reduce, or discontinue HubSpot from ownership, adoption, data quality, minimum-flow performance, reporting usefulness, and total cost.</li><li>If retained, implement required fields, controlled lifecycle stages, permissions, dashboards, and exception reporting.</li><li>Pilot only the smallest supported integration that removes a high-value manual handoff.</li><li>Publish one canonical commercial customer-outcome asset and run bounded search and account-targeting distribution.</li></ol><div class="note"><strong>Day-60 exit:</strong> HubSpot decision recorded; Include capability evidence attached; pilot ownership and failure handling accepted.</div></div><div class="day-block"><p class="eyebrow">Days 61–90</p><h3>Verify and transfer</h3><ol><li>Test duplicates, retries, missing data, late follow-up, access failure, and rollback.</li><li>Produce the first source-to-estimate-to-award report with confidence labels.</li><li>Transfer the operating register, decision log, access controls, and reconciliation routine to the confirmed owner.</li><li>Reassess agency mix, spend, partner participation, and staffing after one governed reporting cycle.</li></ol><div class="note"><strong>Day-90 exit:</strong> leadership can identify the owner, authority, source evidence, current state, next action, and closure test for every material decision.</div></div></div>
+      </section>
+
+      <section class="section" id="unknowns">
+        <div class="section-head"><span class="section-no">13 | Unknown register</span><span class="section-outcome">Close the highest-consequence gaps first.</span></div>
+        <h2>Unknowns close through evidence, not assumption.</h2>
+        <div class="filter-bar" aria-label="Filter unknowns by priority">
+          <button class="filter unknown-filter" data-priority="all" aria-pressed="true">All 14</button>
+          <button class="filter unknown-filter" data-priority="critical" aria-pressed="false">Critical</button>
+          <button class="filter unknown-filter" data-priority="high" aria-pressed="false">High</button>
+          <button class="filter unknown-filter" data-priority="medium" aria-pressed="false">Medium</button>
+        </div>
+        <div class="unknown-list">
+          <article class="unknown" data-unknown="critical"><div class="unknown-id">U-01</div><div><span class="tag critical">Critical</span></div><div><span class="field-label">Unknown</span>Who legally owns the registrar and Cloudflare tenant?</div><div><span class="field-label">Evidence required</span>Account exports, billing, registrant, recovery, MFA, admin lists</div><div><span class="field-label">Suggested owner</span>Leadership + TeamLogic + Whiteboard</div></article>
+          <article class="unknown" data-unknown="critical"><div class="unknown-id">U-02</div><div><span class="tag critical">Critical</span></div><div><span class="field-label">Unknown</span>Does TeamLogic's executed agreement match its email summary?</div><div><span class="field-label">Evidence required</span>MSA/SOW, amendments, fees, SLA, assets, exclusions, term</div><div><span class="field-label">Suggested owner</span>Jennifer / finance</div></article>
+          <article class="unknown" data-unknown="critical"><div class="unknown-id">U-03</div><div><span class="tag critical">Critical</span></div><div><span class="field-label">Unknown</span>What is Whiteboard's actual renewal/nonrenewal state?</div><div><span class="field-label">Evidence required</span>Agreement, amendments, invoices, notices, acknowledgment</div><div><span class="field-label">Suggested owner</span>Chris + finance/legal review</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-04</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>Was Brandlord Phase 1 signed after Aug 17?</div><div><span class="field-label">Evidence required</span>Countersigned agreement, signature trail, purchase approval, payment</div><div><span class="field-label">Suggested owner</span>Gene / Chris</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-05</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>Has Brandlord work started, and under what dates?</div><div><span class="field-label">Evidence required</span>Kickoff, workplan, contacts, review rounds, delivery calendar</div><div><span class="field-label">Suggested owner</span>CLT owner + Brandlord</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-06</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>What print quantities, specifications, and costs are approved?</div><div><span class="field-label">Evidence required</span>Quotes, quantity breaks, materials, freight, proofing rules</div><div><span class="field-label">Suggested owner</span>CLT owner + Brandlord</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-07</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>Where do Brandlord Phase 2 and Whiteboard overlap?</div><div><span class="field-label">Evidence required</span>Normalized responsibility matrix and priced responses</div><div><span class="field-label">Suggested owner</span>Interim owner</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-08</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>Who holds each source file, account, credential, and recovery path?</div><div><span class="field-label">Evidence required</span>Asset/access register across web, ads, social, CRM, storage</div><div><span class="field-label">Suggested owner</span>Marketing owner + IT</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-09</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>What authority will the posted role hold?</div><div><span class="field-label">Evidence required</span>Title, rights, budget, vendor authority, sales escalation</div><div><span class="field-label">Suggested owner</span>Chris + Gene</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-10</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>What has marketing produced in qualified opportunities and awards?</div><div><span class="field-label">Evidence required</span>12-month source-to-outcome reconstruction with spend</div><div><span class="field-label">Suggested owner</span>Marketing + sales + finance</div></article>
+          <article class="unknown" data-unknown="high"><div class="unknown-id">U-11</div><div><span class="tag open">High</span></div><div><span class="field-label">Unknown</span>What HubSpot/GO capability is available?</div><div><span class="field-label">Evidence required</span>Tier, portal audit, API docs, sandbox, owner, exception process</div><div><span class="field-label">Suggested owner</span>Business + technical owner</div></article>
+          <article class="unknown" data-unknown="medium"><div class="unknown-id">U-12</div><div><span class="tag">Medium</span></div><div><span class="field-label">Unknown</span>Which partners authorize marks, distribution, or co-funding?</div><div><span class="field-label">Evidence required</span>Written rights, contribution, budget, tracking, exit terms</div><div><span class="field-label">Suggested owner</span>Marketing + purchasing</div></article>
+          <article class="unknown" data-unknown="medium"><div class="unknown-id">U-13</div><div><span class="tag">Medium</span></div><div><span class="field-label">Unknown</span>Is DMARC ready to move beyond monitoring?</div><div><span class="field-label">Evidence required</span>Reports, sender inventory, remediation, policy, rollback</div><div><span class="field-label">Suggested owner</span>TeamLogic + CLT authorization</div></article>
+          <article class="unknown" data-unknown="medium"><div class="unknown-id">U-14</div><div><span class="tag">Medium</span></div><div><span class="field-label">Unknown</span>Is the TeamLogic inventory complete?</div><div><span class="field-label">Evidence required</span>Owner map, exceptions, supported/unsupported register</div><div><span class="field-label">Suggested owner</span>TeamLogic + departments</div></article>
+        </div>
+        <div class="note"><strong>Closure sequence:</strong> Obtain TeamLogic agreement and account-level DNS evidence. Reconcile Whiteboard dates and Brandlord execution. Publish one responsibility, access, and source-to-outcome register.</div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="section-head"><span class="section-no">14 | Sources, limitations, and release</span><span class="section-outcome">Preserve auditability without circulating the raw transcript.</span></div>
+        <h2>Underlying evidence controls quotations and disputes.</h2>
+        <div class="grid two"><div class="card accent"><h3>Authority by question</h3><ul><li><strong>Meeting content:</strong> Sandy Ln 4 audio and timestamped trace.</li><li><strong>Written terms:</strong> inspected Whiteboard agreement and Brandlord proposal.</li><li><strong>Transmission and later status:</strong> connected Gmail review, Jul 1–Aug 18, 2026.</li><li><strong>Leadership synthesis:</strong> frozen decision brief and supplemental Gmail/SOW register.</li><li><strong>External benchmark:</strong> dated HubSpot/Include/AEO research appendix.</li></ul></div><div class="card"><h3>Handling limits</h3><ul><li>The raw transcript is restricted internal evidence and is not included in broad distribution.</li><li>The transcript is automated, speaker-neutral, and not human-certified.</li><li>Sent-mail evidence confirms transmission, not receipt, reading, or agreement.</li><li>Source-relative absence is not proof that a private document or capability does not exist.</li><li>This brief is decision support, not legal advice or a contract amendment.</li></ul></div></div>
+        <h3 style="margin-top:1.25rem">Supporting record</h3>
+        <details><summary>Leadership Decision Brief v1</summary><div class="details-body">Frozen decision layer, role, operating model, integration path, growth controls, and 90-day plan.</div></details>
+        <details><summary>Supplemental Gmail Trace and SOW Register v1</summary><div class="details-body">Live-inspected Gmail trace, commercial terms, DNS custody, and unknown register.</div></details>
+        <details><summary>Marketing Transition Corpus Synthesis v1.1</summary><div class="details-body">Detailed cross-source findings, terminology, job architecture, controls, and evidence requests.</div></details>
+        <details><summary>HubSpot, Include GO, AEO, and Growth Research v1</summary><div class="details-body">Dated official-source research, not an approved architecture or forecast.</div></details>
+        <details><summary>Sandy Ln 4 Raw Transcript and Evidence Trace v1.1</summary><div class="details-body">Restricted audit source, hashes, timestamps, and uncertainty conventions. Not included in this share package.</div></details>
+        <h3 style="margin-top:1.25rem">Release record</h3>
+        <div class="release-grid"><div><strong>Document:</strong><br>CLT Marketing Transition Leadership Decision Brief</div><div><strong>Version:</strong><br>1.0 WORKING</div><div><strong>Prepared:</strong><br>August 18, 2026</div><div><strong>Print edition:</strong><br>18 pages</div><div><strong>Prepared by:</strong><br>Providence Works / Codex production</div><div><strong>Approval:</strong><br>Not yet recorded</div></div>
+        <div class="warning"><strong>Current external reference baseline:</strong> Include GO pricing/API statements; Google Search AI-feature guidance; LinkedIn matched audiences; Google offline lead conversion guidance. Current vendor and platform claims may change and should be refreshed when a decision depends on them.</div>
+        <div class="tags" style="margin-top:1rem"><a class="button primary compact" href="downloads/CLT_Leadership_Decision_Brief_DIGITAL.pdf" download>Digital PDF</a><a class="button compact" href="downloads/CLT_Leadership_Decision_Brief_PRINT.pdf" download>Print PDF</a><button class="button compact" type="button" onclick="window.print()">Print this site</button></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Complete Landsculpture Marketing Transition · Working leadership decision aid · August 18, 2026<br>Static, self-contained web edition. No analytics, external fonts, or third-party scripts.</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    (() => {
+      const menuButton = document.getElementById('menuButton');
+      const sidebar = document.getElementById('sidebar');
+      const progressBar = document.getElementById('progressBar');
+      const toast = document.getElementById('toast');
+      const navLinks = [...document.querySelectorAll('#sectionNav a')];
+      const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+      const closeMenu = () => {
+        sidebar.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open section menu');
+      };
+
+      menuButton.addEventListener('click', () => {
+        const open = sidebar.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close section menu' : 'Open section menu');
+      });
+      navLinks.forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+
+      const updateReadingState = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= 150) current = section;
+        }
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current.id}`));
+      };
+      updateReadingState();
+      window.addEventListener('scroll', updateReadingState, { passive: true });
+      window.addEventListener('resize', updateReadingState);
+
+      document.querySelectorAll('[data-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+          document.querySelectorAll('[data-evidence]').forEach(item => item.classList.toggle('is-hidden', filter !== 'all' && item.dataset.evidence !== filter));
+        });
+      });
+
+      document.querySelectorAll('.unknown-filter').forEach(button => {
+        button.addEventListener('click', () => {
+          const priority = button.dataset.priority;
+          document.querySelectorAll('.unknown-filter').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+          document.querySelectorAll('[data-unknown]').forEach(item => item.classList.toggle('is-hidden', priority !== 'all' && item.dataset.unknown !== priority));
+        });
+      });
+
+      document.getElementById('copyLink').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          toast.textContent = 'Page link copied';
+        } catch {
+          toast.textContent = 'Copy the address from your browser';
+        }
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
